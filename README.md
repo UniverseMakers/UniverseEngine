@@ -8,6 +8,8 @@ For the full local experience:
 
 ```bash
 npm install
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
 npm run local
 ```
 
@@ -30,7 +32,7 @@ beginner-friendly offline guide (macOS, Windows/WSL, Linux), see
 ## Requirements
 
 - **Node.js >= 18** (Vite 6 requires ESM support; Node 18 is the minimum supported LTS)
-- **Python >= 3.9** for asset-generation scripts
+- **Python >= 3.9** for asset-generation scripts, with `requirements.txt` installed in `.venv` (`python3 -m venv .venv && .venv/bin/pip install -r requirements.txt`)
 - **ffprobe** (part of `ffmpeg`) for `scripts/generate_run_summaries.py`
 
 ## Quick Reference

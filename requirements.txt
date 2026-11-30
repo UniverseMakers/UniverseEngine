@@ -1,0 +1,7 @@
+# Python packages used by the UniverseEngine scripts.
+# Install into the project venv with:
+#   python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+pyyaml
+numpy
+matplotlib
+# Maintainer-only (R2 uploads): boto3

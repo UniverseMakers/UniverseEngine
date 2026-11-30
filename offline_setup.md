@@ -51,7 +51,12 @@ cd ~
 git clone https://github.com/UniverseMakers/UniverseEngine.git
 cd UniverseEngine
 npm install
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
 ```
+
+The last two lines give UniverseEngine its own Python environment with the
+packages its scripts need. The `npm run` commands below use it automatically.
 
 ## 3. Download the assets
 
@@ -88,7 +93,7 @@ one of these instead:
 Press `Ctrl + C` in the terminal to stop the app.
 
 To start it again later, run `npm run local` in `~/UniverseEngine`. To update,
-run `git pull && npm install && npm run setup:local` there.
+run `git pull && npm install && .venv/bin/pip install -r requirements.txt && npm run setup:local` there.
 
 ## Bonus: usage stats
 
@@ -97,15 +102,7 @@ and a timestamp in `local_tracking.db`. Nothing personal is stored.
 
 ### View your stats
 
-One-time setup:
-
-```bash
-cd ~/UniverseEngine
-python3 -m venv .venv
-.venv/bin/pip install matplotlib numpy pyyaml
-```
-
-Then:
+From `~/UniverseEngine`:
 
 ```bash
 .venv/bin/python scripts/summarize_tracking_database.py --db local_tracking.db

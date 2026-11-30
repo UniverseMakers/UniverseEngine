@@ -47,6 +47,19 @@ sudo apt install python3
 # WSL — same as Ubuntu
 ```
 
+**Python packages** — the scripts need a few packages (PyYAML, NumPy,
+Matplotlib). Install them into a project virtual environment once, from the
+repository root:
+
+```bash
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+```
+
+All `npm run` commands use `.venv/bin/python` automatically when it exists
+(via `scripts/py`), so there is no need to activate the venv. If you run a
+script by hand, use `.venv/bin/python scripts/<name>.py`.
+
 **ffprobe** — bundled with `ffmpeg`:
 
 ```bash
@@ -112,6 +125,8 @@ Use the lower-level commands below only if you want more control over individual
 ```bash
 git clone <repo-url> && cd UniverseEngine
 npm install
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
 ```
 
 ### Prepare assets and manifest
@@ -230,6 +245,13 @@ This is a system-level Qt library conflict in some WSL installations and is
 **not related to this project**.  Make sure `node_modules` exists (`npm
 install`).  If the error persists, check your `PATH` for any Qt-linked
 binaries that may be shadowing `node` or `vite`.
+
+### `ModuleNotFoundError: No module named 'yaml'`
+
+The Python running the scripts does not have PyYAML. This often happens on
+macOS, where `python3` can be Apple's Xcode Python. Create the project venv
+(see [Prerequisites](#prerequisites)) and rerun the command; `npm run` scripts
+pick up `.venv` automatically.
 
 ### Empty / blank screen after starting
 

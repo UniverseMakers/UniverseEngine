@@ -52,8 +52,8 @@ def main() -> None:
     args = parse_args()
 
     if args.sync:
-        run_checked(["python3", "scripts/sync_dev_databases.py"])
-        run_checked(["python3", "scripts/sync_tracking_to_d1.py"])
+        run_checked([sys.executable, "scripts/sync_dev_databases.py"])
+        run_checked([sys.executable, "scripts/sync_tracking_to_d1.py"])
 
     if not args.skip_setup:
         ensure_local_setup(force_refresh=args.refresh_assets)
@@ -80,12 +80,27 @@ def main() -> None:
 
 def ensure_local_setup(*, force_refresh: bool) -> None:
     if force_refresh or not LOCAL_MANIFEST.is_file():
+        require_python_packages()
         print("Preparing local assets and manifest...")
-        run_checked(["python3", "scripts/download_engine_assets.py"])
-        run_checked(["python3", "scripts/generate_run_manifest.py", "--local"])
+        run_checked([sys.executable, "scripts/download_engine_assets.py"])
+        run_checked([sys.executable, "scripts/generate_run_manifest.py", "--local"])
         return
 
     print(f"Using existing local manifest: {LOCAL_MANIFEST}")
+
+
+def require_python_packages() -> None:
+    """Fail before the long asset download if manifest generation would fail."""
+    try:
+        import yaml  # noqa: F401
+    except ImportError:
+        raise SystemExit(
+            f"PyYAML is not installed for {sys.executable}.\n"
+            "From the UniverseEngine folder, run:\n"
+            "  python3 -m venv .venv\n"
+            "  .venv/bin/pip install -r requirements.txt\n"
+            "then run 'npm run local' again."
+        )
 
 
 def start_tracking_server_if_needed() -> subprocess.Popen[str] | None:

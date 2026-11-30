@@ -1,0 +1,5 @@
+#!/bin/sh
+# Run Python from the project's .venv when it exists, otherwise the system python3.
+# npm scripts call this so users never need to activate the venv themselves.
+if [ -x .venv/bin/python ]; then exec .venv/bin/python "$@"; fi
+exec python3 "$@"
